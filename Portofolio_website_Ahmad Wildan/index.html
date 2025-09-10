@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmad Wildan - Leader, Fighter, Changemaker</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --background-color: #12121c;
+            --primary-text: #ffffff;
+            --secondary-text: #b3b3b3;
+            --card-background: #1a1a2e;
+            --grad-color-1: #00e1ff; /* Cyan */
+            --grad-color-2: #1e90ff; /* Dodger Blue */
+            --grad-color-3: #8e2de2; /* Ungu */
+            --font-family: 'Inter', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            color: var(--primary-text);
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 10% 20%, rgba(142, 45, 226, 0.1), transparent 40%),
+                              radial-gradient(circle at 80% 90%, rgba(0, 225, 255, 0.1), transparent 40%);
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        .full-page-slide {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 6rem 2rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .header.scrolled {
+            background-color: rgba(18, 18, 28, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        .header .logo { width: 50px; height: auto; }
+        .nav-links a { margin-left: 2rem; text-decoration: none; color: var(--secondary-text); font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--grad-color-1); }
+        
+        .cta-button {
+            background: linear-gradient(90deg, var(--grad-color-1), var(--grad-color-2));
+            color: #111;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--grad-color-1);
+        }
+
+        #hero {
+            background: linear-gradient(rgba(18, 18, 28, 0.7), rgba(18, 18, 28, 0.7)), url('images.1/background.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        .hero-content { text-align: center; }
+        .hero-image .hexagon-container {
+            width: 220px;
+            height: 250px;
+            margin: 0 auto 1.5rem auto;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            animation: pulse 2.5s infinite;
+            position: relative;
+            padding: 4px;
+            background: linear-gradient(45deg, var(--grad-color-3), var(--grad-color-1));
+        }
+        .hero-image .hexagon-inner {
+            background-color: var(--background-color);
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+        .hero-image img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-text h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .hero-text .faculty { font-size: 1.2rem; font-weight: 600; color: var(--secondary-text); }
+        
+        .scroll-down-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        .scroll-down-indicator a { color: var(--grad-color-1); text-decoration: none; }
+        
+        #motivation { background: linear-gradient(160deg, var(--background-color) 60%, rgba(142, 45, 226, 0.15)); }
+        .motivation-content { text-align: center; max-width: 800px; }
+        .motivation-content .tagline { font-size: 2.2rem; font-weight: 700; margin-bottom: 1.5rem; font-style: italic; line-height: 1.4; }
+        .motivation-content .opening-line { font-size: 1.2rem; color: var(--secondary-text); line-height: 1.8; }
+
+        .section-title { text-align: center; font-size: 2.5rem; font-weight: 700; margin-bottom: 3rem; }
+        .section-title span { background: linear-gradient(90deg, var(--grad-color-1), var(--grad-color-3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        #about { background: linear-gradient(200deg, var(--background-color) 60%, rgba(0, 225, 255, 0.1)); }
+        #about .about-content { display: flex; align-items: center; gap: 4rem; max-width: 1200px; flex-wrap: wrap; }
+        .about-image { flex: 1; min-width: 300px; }
+        .about-image .hexagon-container { width: 100%; max-width: 400px; aspect-ratio: 220 / 250; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); padding: 4px; background: linear-gradient(135deg, var(--grad-color-1), var(--grad-color-3)); margin: auto; }
+        .about-image .hexagon-inner { background-color: var(--background-color); width: 100%; height: 100%; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+        .about-image img { width: 100%; height: 100%; object-fit: cover; }
+        .about-text { flex: 1.5; min-width: 300px; text-align: left; font-size: 1.1rem; line-height: 1.8; color: var(--secondary-text); }
+        .about-text p { margin-bottom: 1rem; }
+
+        .achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; width: 100%; }
+        .achievement-card { background: var(--card-background); padding: 2rem; border-radius: 12px; transition: transform 0.3s; border: 2px solid transparent; position: relative; }
+        .achievement-card::before { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; margin: -2px; border-radius: inherit; background: linear-gradient(135deg, var(--grad-color-3), var(--grad-color-1)); opacity: 0; transition: opacity 0.3s; }
+        .achievement-card:hover::before { opacity: 1; }
+        .achievement-card .icon { font-size: 2rem; background: linear-gradient(90deg, var(--grad-color-1), var(--grad-color-3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .achievement-card-text h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .achievement-card-text p { color: var(--secondary-text); }
+        .portfolio-intro { text-align: center; max-width: 700px; margin: 0 auto 3rem; font-size: 1.1rem; color: var(--secondary-text); }
+        
+        .skills-container { display: flex; gap: 2rem; width: 100%; flex-wrap: wrap; }
+        .skill-category { flex: 1; min-width: 300px; background: var(--card-background); padding: 2rem; border-radius: 12px; border: 1px solid #2a2a46; }
+        .skill-category h3 { font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .skill-list li { list-style: none; padding-left: 1.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2300e1ff' class='bi bi-check-circle-fill' viewBox='0 0 16 16'%3E%3Cpath d='M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left center; margin-bottom: 1rem; font-size: 1.1rem; color: var(--secondary-text); }
+
+        /* --- Gallery Section --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+        }
+        .gallery-item {
+            aspect-ratio: 3 / 4;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: 1;
+            margin: -2px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, var(--grad-color-3), var(--grad-color-1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Responsive Gallery Grid */
+        @media (max-width: 992px) {
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 576px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .final-slide-content { text-align: center; }
+        .quote-text { font-size: 2rem; font-weight: 700; font-style: italic; max-width: 800px; margin-bottom: 3rem; }
+        .footer h2 { font-size: 2.5rem; margin-bottom: 2rem; }
+        .footer .social-links { margin-top: 2rem; }
+        .footer .social-links a { margin: 0 1rem; color: var(--secondary-text); font-size: 1.5rem; text-decoration: none; transition: color 0.3s; }
+        .footer .social-links a:hover { color: var(--grad-color-1); }
+        .footer p { margin-top: 3rem; color: var(--secondary-text); }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0% { filter: drop-shadow(0 0 8px rgba(0, 225, 255, 0.4)); } 50% { filter: drop-shadow(0 0 20px rgba(142, 45, 226, 0.4)); } 100% { filter: drop-shadow(0 0 8px rgba(0, 225, 255, 0.4)); } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-15px); } 60% { transform: translateY(-7px); } }
+        
+        .animate-on-scroll { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .animate-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+        .animate-on-scroll { transition-delay: var(--delay, 0s); }
+
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <img src="images.1/logo.jpg" alt="Logo AW" class="logo">
+        <nav class="nav-links">
+            <a href="#motivation">Story</a>
+            <a href="#achievements">Journey</a>
+            <a href="#skills">Skills</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact" class="cta-button">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="full-page-slide">
+            <div class="hero-content">
+                <div class="hero-image">
+                    <div class="hexagon-container">
+                        <div class="hexagon-inner">
+                           <img src="images.1/profil.jpg" alt="Foto Ahmad Wildan">
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-text">
+                    <h1 class="animate-on-scroll is-visible">Ahmad Wildan</h1>
+                    <p class="faculty animate-on-scroll is-visible" style="--delay: 0.2s;">Sekolah Sains Data Matematika dan Informatika, IPB UNIVERSITY</p>
+                </div>
+            </div>
+            <div class="scroll-down-indicator">
+                <a href="#motivation">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-7-7l7 7 7-7"/></svg>
+                </a>
+            </div>
+        </section>
+
+        <section id="motivation" class="full-page-slide container">
+             <div class="motivation-content animate-on-scroll">
+                <p class="tagline" style="--delay: 0.1s;">“Leader in Action. Fighter in Spirit. Changemaker at Heart.”</p>
+                <p class="opening-line" style="--delay: 0.3s;">
+                   Aku percaya bahwa setiap langkah kecil bisa menciptakan dampak besar. Dari arena silat, ruang organisasi, hingga kegiatan sosial, aku selalu berusaha menghadirkan energi perubahan yang nyata.
+                </p>
+            </div>
+        </section>
+
+        <section id="about" class="full-page-slide container">
+            <div class="about-content">
+                <div class="about-text animate-on-scroll" style="--delay: 0.1s;">
+                    <p>
+                        Halo! Saya Ahmad Wildan, seorang mahasiswa IPB Ilmu Komputer dengan NIM M0403241137 yang lahir dan besar di Sragen. Perjalanan saya dimulai dari dunia pencak silat yang mengajarkan arti disiplin, keberanian, dan ketangguhan. Dari sana, saya belajar bahwa kepemimpinan bukan hanya tentang memimpin, tetapi tentang melayani dan memberi dampak.
+                    </p>
+                     <p>
+                        Dari ketua OSIS di SMA, hingga kader bela negara, saya tumbuh dengan keyakinan bahwa kepemimpinan adalah jalan untuk menciptakan perubahan positif. Kini, saya melanjutkan perjalanan itu di kampus, aktif di organisasi, kegiatan sosial, dan terus mengasah diri untuk menjadi pemimpin yang lebih baik.
+                    </p>
+                </div>
+                <div class="about-image animate-on-scroll" style="--delay: 0.3s;">
+                    <div class="hexagon-container">
+                        <div class="hexagon-inner">
+                            <img src="images.1/aksi.jpg" alt="Ahmad Wildan dalam aksi">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="full-page-slide container">
+            <div class="animate-on-scroll">
+                <h2 class="section-title">Achievements & <span>Journey</span></h2>
+                <p class="portfolio-intro">Beberapa tonggak perjalanan saya:</p>
+                <div class="achievements-grid">
+                    <div class="achievement-card animate-on-scroll" style="--delay: 0.1s;">
+                        <div class="icon">🥋</div>
+                        <div class="achievement-card-text"><h3>Pencak Silat</h3><p>Atlet & pelatih yang meraih prestasi daerah hingga nasional, serta membawa atlet bertanding di berbagai event.</p></div>
+                    </div>
+                    <div class="achievement-card animate-on-scroll" style="--delay: 0.2s;">
+                        <div class="icon">🏆</div>
+                        <div class="achievement-card-text"><h3>Ketua OSIS</h3><p>Membawa sekolah aktif di berbagai kegiatan dan menciptakan budaya kolaborasi antar-ekstrakurikuler yang solid.</p></div>
+                    </div>
+                    <div class="achievement-card animate-on-scroll" style="--delay: 0.3s;">
+                        <div class="icon">🎓</div>
+                        <div class="achievement-card-text"><h3>Ketua Kontingen IPB</h3><p>Mengorganisasi tim, memimpin strategi, dan meraih prestasi untuk kampus di Kejurnas Silat.</p></div>
+                    </div>
+                    <div class="achievement-card animate-on-scroll" style="--delay: 0.4s;">
+                        <div class="icon">📢</div>
+                        <div class="achievement-card-text"><h3>Peserta Terbaik Sekolah Ormawa 2024</h3><p>Bukti komitmen pada pengembangan diri dan kepemimpinan di tingkat mahasiswa.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="full-page-slide container">
+             <div class="animate-on-scroll">
+                <h2 class="section-title">Skills & <span>Expertise</span></h2>
+                <div class="skills-container">
+                    <div class="skill-category animate-on-scroll" style="--delay: 0.1s;">
+                        <h3>🔹 Leadership & Organization</h3>
+                        <ul class="skill-list">
+                            <li>Manajemen event berskala lokal hingga nasional</li>
+                            <li>Public speaking & motivasi tim</li>
+                            <li>Strategi kepemimpinan dan pembangunan organisasi</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category animate-on-scroll" style="--delay: 0.3s;">
+                        <h3>🔹 Sports & Coaching</h3>
+                         <ul class="skill-list">
+                            <li>Pencak Silat (atlet dan pelatih)</li>
+                            <li>Bela negara & penguatan karakter</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="full-page-slide container">
+            <div class="animate-on-scroll">
+                <h2 class="section-title">Cerita tentang <span>Ahmad Wildan</span></h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item animate-on-scroll" style="--delay: 0.1s;"><img src="images.1/gambar13.jpg" alt="Foto Cerita 1"></div>
+                    <div class="gallery-item animate-on-scroll" style="--delay: 0.2s;"><img src="images.1/galeri2.jpg" alt="Foto Cerita 2"></div>
+                    <div class="gallery-item animate-on-scroll" style="--delay: 0.3s;"><img src="images.1/galeri3.jpg" alt="Foto Cerita 3"></div>
+                    <div class="gallery-item animate-on-scroll" style="--delay: 0.4s;"><img src="images.1/galeri4.jpg" alt="Foto Cerita 4"></div>
+                    <div class="gallery-item animate-on-scroll" style="--delay: 0.5s;"><img src="images.1/galeri5.jpg" alt="Foto Cerita 5"></div>
+                    <div class="gallery-item animate-on-scroll" style="--delay: 0.6s;"><img src="images.1/galeri6.jpg" alt="Foto Cerita 6"></div>
+                    <div class="gallery-item animate-on-scroll" style="--delay: 0.7s;"><img src="images.1/galeri7.jpg" alt="Foto Cerita 7"></div>
+                    <div class="gallery-item animate-on-scroll" style="--delay: 0.8s;"><img src="images.1/galeri8.jpg" alt="Foto Cerita 8"></div>
+                    <div class="gallery-item animate-on-scroll" style="--delay: 0.9s;"><img src="images.1/galeri9.jpg" alt="Foto Cerita 9"></div>
+                    <div class="gallery-item animate-on-scroll" style="--delay: 1.0s;"><img src="images.1/galeri10.jpg" alt="Foto Cerita 10"></div>
+                    <div class="gallery-item animate-on-scroll" style="--delay: 1.0s;"><img src="images.1/galeri11.jpg" alt="Foto Cerita 10"></div>
+                    <div class="gallery-item animate-on-scroll" style="--delay: 1.0s;"><img src="images.1/galeri12.jpg" alt="Foto Cerita 10"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="full-page-slide">
+            <div class="final-slide-content">
+                 <p class="quote-text animate-on-scroll" style="--delay: 0.1s;">“Buatlah sejarah dihidup Anda, bukan hanya sebaris kisah.”</p>
+                <footer class="footer">
+                    <h2 class="animate-on-scroll" style="--delay: 0.3s;">Contact / Collaboration</h2>
+                    <a href="mailto:45ahmadwildan@gmail.com" class="cta-button animate-on-scroll" style="--delay: 0.5s;">👉 Let’s Collaborate & Create Impact Together!</a>
+                    <div class="social-links animate-on-scroll" style="--delay: 0.7s;">
+                        <a href="https://instagram.com/ahmad_wil04" target="_blank">Instagram</a>
+                        <a href="#" target="_blank">LinkedIn</a>
+                    </div>
+                    <p class="animate-on-scroll" style="--delay: 0.9s;">&copy; 2025 Dibuat Oleh Ahmad Wildan.</p>
+                </footer>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    // Cek apakah elemen memiliki style inline sebelum mencoba mengaksesnya
+                    if (entry.target.style) {
+                        const delay = getComputedStyle(entry.target).getPropertyValue('--delay');
+                        entry.target.style.transitionDelay = delay;
+                    }
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach((element) => {
+            observer.observe(element);
+        });
+
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', function() {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+
+</body>
+</html>
+
